@@ -10,7 +10,7 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   
   body {
-    background: #0a0a0f;
+    background: #ff69b4;
     color: white;
     font-family: 'Inter', sans-serif;
     overflow: hidden;
@@ -47,14 +47,20 @@
   .name {
     font-size: clamp(4rem, 15vw, 10rem);
     font-weight: 900;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #667eea 100%);
+    background: linear-gradient(135deg, #ffffff 0%, #fff5f5 25%, #ffffff 50%, #ffe0f0 75%, #ffffff 100%);
     background-size: 300% 300%;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    animation: fadeUp 1s ease-out 0.6s both, gradient 8s ease infinite;
+    animation: fadeUp 1s ease-out 0.6s both, gradient 8s ease infinite, hop 0.6s ease-in-out infinite;
     line-height: 1;
     margin-bottom: 30px;
+    display: inline-block;
+  }
+
+  @keyframes hop {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-30px); }
   }
 
   .tagline {
