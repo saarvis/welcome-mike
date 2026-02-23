@@ -13,11 +13,8 @@
     background: #ff69b4;
     color: white;
     font-family: 'Inter', sans-serif;
-    overflow: hidden;
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    overflow-x: hidden;
+    min-height: 100vh;
   }
 
   canvas {
@@ -25,13 +22,19 @@
     top: 0;
     left: 0;
     z-index: 0;
+    pointer-events: none;
   }
 
-  .content {
+  .hero {
     position: relative;
     z-index: 1;
     text-align: center;
-    animation: fadeUp 1.5s ease-out;
+    padding: 80px 20px 60px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
   }
 
   .greeting {
@@ -39,7 +42,7 @@
     font-weight: 300;
     letter-spacing: 8px;
     text-transform: uppercase;
-    color: rgba(255,255,255,0.5);
+    color: rgba(255,255,255,0.7);
     margin-bottom: 20px;
     animation: fadeUp 1s ease-out 0.3s both;
   }
@@ -47,15 +50,206 @@
   .name {
     font-size: clamp(4rem, 15vw, 10rem);
     font-weight: 900;
-    background: linear-gradient(135deg, #ffffff 0%, #fff5f5 25%, #ffffff 50%, #ffe0f0 75%, #ffffff 100%);
-    background-size: 300% 300%;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    animation: fadeUp 1s ease-out 0.6s both, gradient 8s ease infinite, hop 0.6s ease-in-out infinite;
+    color: white;
+    text-shadow: 0 4px 30px rgba(0,0,0,0.2);
+    animation: fadeUp 1s ease-out 0.6s both, hop 0.6s ease-in-out infinite;
     line-height: 1;
     margin-bottom: 30px;
     display: inline-block;
+  }
+
+  .tagline {
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    font-weight: 300;
+    color: rgba(255,255,255,0.85);
+    animation: fadeUp 1s ease-out 0.9s both;
+    margin-bottom: 20px;
+    max-width: 600px;
+  }
+
+  .scroll-hint {
+    animation: fadeUp 1s ease-out 1.5s both, bounce 2s ease infinite;
+    font-size: 2rem;
+    margin-top: 40px;
+    opacity: 0.6;
+  }
+
+  /* === COMPARISON SECTION === */
+  .section {
+    position: relative;
+    z-index: 1;
+    padding: 80px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 60px;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.15);
+  }
+
+  .comparison {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 80px;
+  }
+
+  @media (max-width: 600px) {
+    .comparison { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 20px;
+    padding: 30px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  }
+
+  .card.old {
+    background: rgba(0,0,0,0.15);
+    border-color: rgba(255,255,255,0.1);
+  }
+
+  .card-emoji { font-size: 2.5rem; margin-bottom: 15px; }
+  .card-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 8px;
+  }
+  .card-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .card-text {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    opacity: 0.85;
+  }
+
+  /* === FEATURES === */
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-bottom: 80px;
+  }
+
+  .feature {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 16px;
+    padding: 25px;
+    text-align: center;
+    transition: transform 0.3s;
+  }
+
+  .feature:hover { transform: scale(1.03); }
+  .feature-icon { font-size: 2rem; margin-bottom: 12px; }
+  .feature-title { font-weight: 700; margin-bottom: 8px; font-size: 1.1rem; }
+  .feature-text { font-size: 0.9rem; opacity: 0.8; line-height: 1.6; }
+
+  /* === TIMELINE === */
+  .timeline {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto 80px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 3px;
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-left: 60px;
+    margin-bottom: 40px;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: 12px;
+    top: 5px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 20px rgba(255,255,255,0.5);
+  }
+
+  .timeline-year {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+  }
+
+  .timeline-text {
+    font-size: 0.95rem;
+    opacity: 0.8;
+    line-height: 1.6;
+  }
+
+  /* === CTA === */
+  .cta {
+    text-align: center;
+    padding: 60px 20px 100px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-text {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-weight: 700;
+    margin-bottom: 15px;
+  }
+
+  .cta-sub {
+    font-size: 1.1rem;
+    opacity: 0.7;
+    margin-bottom: 30px;
+  }
+
+  .built-by {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50px;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.7);
+    backdrop-filter: blur(20px);
+    background: rgba(255,255,255,0.1);
+  }
+
+  .built-by .heart { color: #fff; animation: pulse 1.5s ease infinite; }
+  .built-by .sara { color: white; font-weight: 600; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
   @keyframes hop {
@@ -63,109 +257,14 @@
     50% { transform: translateY(-30px); }
   }
 
-  .tagline {
-    font-size: clamp(0.9rem, 2.5vw, 1.3rem);
-    font-weight: 300;
-    color: rgba(255,255,255,0.6);
-    animation: fadeUp 1s ease-out 0.9s both;
-    margin-bottom: 40px;
-  }
-
-  .built-by {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 24px;
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 50px;
-    font-size: 0.85rem;
-    color: rgba(255,255,255,0.4);
-    animation: fadeUp 1s ease-out 1.2s both;
-    backdrop-filter: blur(20px);
-    background: rgba(255,255,255,0.03);
-  }
-
-  .built-by .heart {
-    color: #ff4b6e;
-    animation: pulse 1.5s ease infinite;
-  }
-
-  .built-by .sara {
-    color: rgba(255,255,255,0.7);
-    font-weight: 600;
-  }
-
-  .particles {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    pointer-events: none;
-  }
-
-  .particle {
-    position: absolute;
-    border-radius: 50%;
-    animation: float linear infinite;
-    opacity: 0;
-  }
-
-  .confetti {
-    position: fixed;
-    z-index: 2;
-    pointer-events: none;
-  }
-
-  .confetti-piece {
-    position: absolute;
-    width: 10px;
-    height: 10px;
-    animation: confettiFall linear forwards;
-    opacity: 0.9;
-  }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(40px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes gradient {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(10px); }
   }
 
   @keyframes pulse {
     0%, 100% { transform: scale(1); }
     50% { transform: scale(1.3); }
-  }
-
-  @keyframes float {
-    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
-    10% { opacity: 1; }
-    90% { opacity: 1; }
-    100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
-  }
-
-  @keyframes confettiFall {
-    0% { transform: translateY(-20vh) rotate(0deg); opacity: 1; }
-    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
-  }
-
-  .emoji-burst {
-    position: fixed;
-    font-size: 2rem;
-    z-index: 3;
-    pointer-events: none;
-    animation: emojiBurst 2s ease-out forwards;
-  }
-
-  @keyframes emojiBurst {
-    0% { transform: scale(0) rotate(0deg); opacity: 1; }
-    50% { transform: scale(1.5) rotate(180deg); opacity: 1; }
-    100% { transform: scale(0.5) rotate(360deg) translateY(-200px); opacity: 0; }
   }
 </style>
 </head>
@@ -173,39 +272,145 @@
 
 <canvas id="waves"></canvas>
 
-<div class="content">
+<!-- HERO -->
+<div class="hero">
   <div class="greeting">Welcome</div>
   <div class="name">MIKE</div>
-  <div class="tagline">This page was built in real-time by an AI agent. No templates. No humans involved.</div>
+  <div class="tagline">You've been using AI like a search engine.<br>Here's what happens when AI actually works for you.</div>
+  <div class="scroll-hint">&#8595;</div>
+</div>
+
+<!-- CHATGPT VS AGENTS -->
+<div class="section">
+  <div class="section-title">ChatGPT vs. AI Agents</div>
+  
+  <div class="comparison">
+    <div class="card old">
+      <div class="card-emoji">&#128172;</div>
+      <div class="card-label">What you're doing now</div>
+      <div class="card-title">ChatGPT as a search engine</div>
+      <div class="card-text">You ask a question. It answers. You copy-paste the answer somewhere else. You do the actual work. It forgets everything next time you open it.</div>
+    </div>
+    <div class="card">
+      <div class="card-emoji">&#9889;</div>
+      <div class="card-label">What's actually possible</div>
+      <div class="card-title">AI agents that do the work</div>
+      <div class="card-text">You say what you want done. The agent does it — sends emails, writes docs, manages your calendar, monitors your business, remembers everything. You review the results.</div>
+    </div>
+  </div>
+
+  <div class="section-title">Think of it like this</div>
+
+  <div class="comparison">
+    <div class="card old">
+      <div class="card-emoji">&#128218;</div>
+      <div class="card-label">ChatGPT</div>
+      <div class="card-title">A really smart encyclopedia</div>
+      <div class="card-text">You look things up. It gives great answers. But it can't DO anything. It's a brain in a jar — brilliant, but no hands.</div>
+    </div>
+    <div class="card">
+      <div class="card-emoji">&#129302;</div>
+      <div class="card-label">AI Agent</div>
+      <div class="card-title">A chief of staff that never sleeps</div>
+      <div class="card-text">It reads your emails, manages your schedule, writes your reports, monitors your competitors, and briefs you every morning. It has hands, memory, and initiative.</div>
+    </div>
+  </div>
+</div>
+
+<!-- WHAT AGENTS CAN DO -->
+<div class="section">
+  <div class="section-title">What agents actually do</div>
+  
+  <div class="features">
+    <div class="feature">
+      <div class="feature-icon">&#128231;</div>
+      <div class="feature-title">Handle your inbox</div>
+      <div class="feature-text">Read, prioritize, draft replies. Flag what matters. Archive what doesn't.</div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">&#128200;</div>
+      <div class="feature-title">Monitor your business</div>
+      <div class="feature-text">Track competitors, scan for opportunities, alert you to threats. Daily briefings on autopilot.</div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">&#128221;</div>
+      <div class="feature-title">Create content</div>
+      <div class="feature-text">Write newsletters, draft proposals, generate reports. In your voice, with your context.</div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">&#128274;</div>
+      <div class="feature-title">Stay private</div>
+      <div class="feature-text">Runs on YOUR machine. Your data never leaves your computer. Not on someone else's cloud.</div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">&#129504;</div>
+      <div class="feature-title">Remember everything</div>
+      <div class="feature-text">Unlike ChatGPT, agents have persistent memory. They learn your preferences, your style, your priorities.</div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">&#127908;</div>
+      <div class="feature-title">Talk to you</div>
+      <div class="feature-text">Real voice conversations. Call your agent like you'd call an assistant. It talks back.</div>
+    </div>
+  </div>
+</div>
+
+<!-- THE SHIFT -->
+<div class="section">
+  <div class="section-title">The shift happening right now</div>
+  
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">2023 — The question era</div>
+      <div class="timeline-text">"Hey ChatGPT, what's the capital of France?" Everyone discovers AI can answer questions really well.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">2024 — The assistant era</div>
+      <div class="timeline-text">"Write me an email about..." People realize AI can generate content. Still copy-paste everything manually.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">2025 — The agent era</div>
+      <div class="timeline-text">"Send that email, schedule the meeting, and brief me tomorrow." AI starts doing things autonomously. Agents are born.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">2026 — Right now</div>
+      <div class="timeline-text">Full AI teams. Multiple agents with different specialties working together. A legal agent, a security agent, a finance agent — all reporting to you. This is where we are.</div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta">
+  <div class="cta-text">Stop searching. Start delegating.</div>
+  <div class="cta-sub">This page was built in real-time by an AI agent. No templates. No humans.</div>
   <div class="built-by">
     Built by <span class="sara">Sara</span> <span class="heart">&#9829;</span> Powered by Saarvis
   </div>
 </div>
 
-<div class="particles" id="particles"></div>
-<div class="confetti" id="confetti"></div>
-
 <script>
-// Animated wave background
 const canvas = document.getElementById('waves');
 const ctx = canvas.getContext('2d');
 let w, h, time = 0;
 
 function resize() {
   w = canvas.width = window.innerWidth;
-  h = canvas.height = window.innerHeight;
+  h = canvas.height = window.innerHeight * 3;
 }
 resize();
 window.addEventListener('resize', resize);
 
-function drawWave(offset, color, amplitude, speed) {
+function drawWave(offset, color, amplitude, speed, yBase) {
   ctx.beginPath();
   ctx.moveTo(0, h);
   for (let x = 0; x <= w; x += 3) {
-    const y = h * 0.5 + 
+    const y = yBase + 
       Math.sin(x * 0.003 + time * speed + offset) * amplitude +
-      Math.sin(x * 0.007 + time * speed * 0.7 + offset * 2) * amplitude * 0.5 +
-      Math.cos(x * 0.001 + time * speed * 0.3) * amplitude * 0.3;
+      Math.sin(x * 0.007 + time * speed * 0.7 + offset * 2) * amplitude * 0.5;
     ctx.lineTo(x, y);
   }
   ctx.lineTo(w, h);
@@ -215,89 +420,30 @@ function drawWave(offset, color, amplitude, speed) {
 
 function animate() {
   ctx.clearRect(0, 0, w, h);
-  drawWave(0, 'rgba(102, 126, 234, 0.08)', 80, 0.5);
-  drawWave(2, 'rgba(118, 75, 162, 0.06)', 60, 0.7);
-  drawWave(4, 'rgba(240, 147, 251, 0.04)', 100, 0.3);
-  drawWave(6, 'rgba(79, 172, 254, 0.05)', 70, 0.6);
+  drawWave(0, 'rgba(255,255,255,0.06)', 60, 0.5, h * 0.3);
+  drawWave(2, 'rgba(255,255,255,0.04)', 80, 0.3, h * 0.5);
+  drawWave(4, 'rgba(0,0,0,0.03)', 50, 0.7, h * 0.7);
   time += 0.016;
   requestAnimationFrame(animate);
 }
 animate();
 
-// Floating particles
-const particlesEl = document.getElementById('particles');
-const colors = ['#667eea', '#764ba2', '#f093fb', '#4facfe', '#ff6b6b', '#ffd93d'];
+// Intersection Observer for scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
 
-function createParticle() {
-  const p = document.createElement('div');
-  p.className = 'particle';
-  const size = Math.random() * 6 + 2;
-  const color = colors[Math.floor(Math.random() * colors.length)];
-  const duration = Math.random() * 15 + 10;
-  const left = Math.random() * 100;
-  
-  p.style.cssText = `
-    width: ${size}px; height: ${size}px;
-    background: ${color};
-    box-shadow: 0 0 ${size * 3}px ${color};
-    left: ${left}%;
-    animation-duration: ${duration}s;
-    animation-delay: ${Math.random() * 5}s;
-  `;
-  particlesEl.appendChild(p);
-  setTimeout(() => p.remove(), (duration + 5) * 1000);
-}
-
-setInterval(createParticle, 300);
-for (let i = 0; i < 20; i++) setTimeout(createParticle, i * 150);
-
-// Confetti burst on load
-const confettiEl = document.getElementById('confetti');
-const confettiColors = ['#667eea', '#764ba2', '#f093fb', '#4facfe', '#ff6b6b', '#ffd93d', '#48dbfb', '#ff9ff3', '#54a0ff', '#5f27cd'];
-
-function burstConfetti() {
-  for (let i = 0; i < 80; i++) {
-    setTimeout(() => {
-      const piece = document.createElement('div');
-      piece.className = 'confetti-piece';
-      const color = confettiColors[Math.floor(Math.random() * confettiColors.length)];
-      const shapes = ['50%', '0%', '30%'];
-      const shape = shapes[Math.floor(Math.random() * shapes.length)];
-      const size = Math.random() * 12 + 5;
-      
-      piece.style.cssText = `
-        left: ${Math.random() * 100}%;
-        width: ${size}px; height: ${size * (Math.random() * 0.5 + 0.5)}px;
-        background: ${color};
-        border-radius: ${shape};
-        animation-duration: ${Math.random() * 3 + 2}s;
-        animation-delay: ${Math.random() * 0.5}s;
-      `;
-      confettiEl.appendChild(piece);
-      setTimeout(() => piece.remove(), 5000);
-    }, i * 30);
-  }
-}
-
-// Emoji burst on click
-const emojis = ['🎉', '🚀', '🔥', '⚡', '✨', '🎊', '💫', '🌟', '🖤', '👋'];
-document.addEventListener('click', (e) => {
-  for (let i = 0; i < 5; i++) {
-    const emoji = document.createElement('div');
-    emoji.className = 'emoji-burst';
-    emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-    emoji.style.left = (e.clientX + (Math.random() - 0.5) * 100) + 'px';
-    emoji.style.top = (e.clientY + (Math.random() - 0.5) * 100) + 'px';
-    document.body.appendChild(emoji);
-    setTimeout(() => emoji.remove(), 2000);
-  }
+document.querySelectorAll('.card, .feature, .timeline-item').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(30px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  observer.observe(el);
 });
-
-// Initial confetti burst
-setTimeout(burstConfetti, 1500);
-
-// Music note: click anywhere for more confetti
-setTimeout(() => burstConfetti(), 4000);
 </script>
 
 </body>
